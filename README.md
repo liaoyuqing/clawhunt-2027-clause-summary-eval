@@ -112,9 +112,9 @@ python scripts/verify_all.py
 ```
 eval-lint: 条数=30 分布={"renewal": 12, "breach": 12, "missing": 6}
 eval-lint: RESULT=PASS
-eval-pii-scan: 扫描文件数=34 命中=0
+eval-pii-scan: 扫描文件数=35 命中=0
 eval-pii-scan: RESULT=PASS
-23 passed in 0.06s
+23 passed
 AC3 RESULT=PASS 用例数=6 全部输出未识别到相关条款=是
 eval-run profile=reference 用例=30 通过=30 未通过=0
 eval-run profile=mutant 用例=30 通过=23 未通过=7

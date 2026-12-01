@@ -4,7 +4,7 @@
   "cases": 30,
   "passed": 23,
   "failed": 7,
-  "elapsed_seconds": 0.01,
+  "elapsed_seconds": 0.009,
   "by_kind": {
     "breach": {
       "total": 12,
