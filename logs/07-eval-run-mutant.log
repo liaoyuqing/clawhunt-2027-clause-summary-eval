@@ -1,0 +1,2 @@
+eval-run profile=mutant 用例=30 通过=23 未通过=7 耗时=0.010s
+报告：E:/AI接单/Clawhunt-3/delivery/work/2027/repo/report/report-mutant.md

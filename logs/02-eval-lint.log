@@ -1,0 +1,2 @@
+eval-lint: 条数=30 分布={"renewal": 12, "breach": 12, "missing": 6}
+eval-lint: RESULT=PASS

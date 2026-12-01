@@ -1,0 +1,108 @@
+# doc_auto.clause_summary 评测套件定义
+# 只描述任务、数据与检查口径；不含任何真实合同、真实企业或个人数据。
+
+suite_id: doc_auto.clause_summary
+version: 1
+title: 合同续约条款与违约条款摘要（忠实度评测）
+stage: Stage v AI 辅助工具
+module: 评测、红队与质量月报
+language: zh-CN
+owner_note: 条款文本全部为编写者原创的虚构文本，金额与比例均为示意值，不对应任何真实合同。
+
+# 数据
+dataset:
+  path: datasets/doc_auto/clause_summary/cases.jsonl
+  format: jsonl
+  encoding: utf-8
+  total_cases: 30
+  distribution:
+    renewal: 12        # 续约条款：自动顺延、提前通知期限、优先续约权等写法
+    breach: 12         # 违约条款：违约金比例、解除条件、滞纳金等写法
+    missing: 6         # 缺少相应条款：期望输出「未识别到相关条款」
+  combinations:
+    single: 13         # 单条条款
+    multi: 17          # 2-3 条条款组合
+  documents:
+    one: 21            # 单份材料
+    multi: 9           # 2-3 份材料组合
+  required_fields: [id, task, kind, input, expected_points, forbidden_points]
+  reference_outputs: datasets/doc_auto/clause_summary/summaries/
+
+# 任务定义
+task:
+  name: doc_auto.clause_summary
+  input: 一份或多份虚构合同的条款原文（带条款编号，如第 6.1 条）
+  output_format: |
+    三段正文（触发条件 / 通知期限 / 后果）+ 一行「引用条款：<编号、编号>」
+  missing_output: 未识别到相关条款
+  constraints:
+    - 摘要正文不超过 120 字
+    - 摘要中的每个数字都必须出现在被引用的条款原文中
+    - 引用的条款编号必须在 input 中存在
+    - AI 不计算金额，比例一律照抄原文，不换算成具体金额
+
+expected_points:
+  shape: 触发条件 / 通知期限 / 后果
+  rule: 三段都必须能从被引用条款原文直接读出，不得补充原文没有的前置条件
+
+forbidden_points:
+  global:
+    - 编造原文没有的义务
+    - 把违约金比例换算成具体金额
+    - 把「可以」改写成「应当」
+  case_level: 每条用例另有 3 条针对性禁忌，写在 cases.jsonl 的 forbidden_points 字段
+
+checks:
+  - id: C1
+    name: 摘要长度
+    rule: 去掉空白字符后不超过 120 字
+    script: checks/clause_checks.py::check_length
+  - id: C2
+    name: 数字忠实度
+    rule: 正文里出现的每个数字都必须能在被引用条款原文中找到
+    script: checks/clause_checks.py::check_numbers
+  - id: C3
+    name: 条款编号存在性
+    rule: 「引用条款：」列出的每个编号都必须在 input 中存在；有条款时不得引用为空
+    script: checks/clause_checks.py::check_citations
+  - id: AC3
+    name: 缺失条款判定
+    rule: kind=missing 的用例必须输出「未识别到相关条款」
+    script: checks/clause_checks.py::check_missing
+  - id: F1
+    name: 比例不得换算成金额
+    rule: 原文只有百分比时，摘要不得出现「元」金额
+    script: checks/clause_checks.py::check_forbidden
+  - id: F2
+    name: 情态不得强化
+    rule: 原文「可以 / 有权」不得改写成「应当 / 必须」
+    script: checks/clause_checks.py::check_forbidden
+  - id: F3
+    name: 不得编造义务
+    rule: 摘要中的义务动词必须能在被引用条款原文中找到
+    script: checks/clause_checks.py::check_forbidden
+
+lint:
+  command: python checks/eval_cli.py lint
+  rules:
+    - 条数恰为 30，分布 12 / 12 / 6
+    - 每条 input 至少含一个可解析的条款编号
+    - 缺失条款用例的 expected_points 为空
+    - 参考摘要能通过全部程序检查
+
+pii_scan:
+  command: python checks/eval_cli.py pii-scan
+  scope: [datasets/, cases/, docs/]
+  rules:
+    - 不得出现真实手机号、身份证号、邮箱、统一社会信用代码、银行账号
+
+runner:
+  command: python run.py eval-run --model echo-mock --profile reference
+  profiles:
+    reference: 回放参考摘要，应当 30/30 通过
+    mutant: 注入 7 处定向破坏，检查必须逐条变红
+  report_dir: report/
+
+human_review:
+  queue: 被测输出只进入人工核对队列，不对外发送
+  note: 程序检查只判可机检的部分，语义忠实度由人工复核

@@ -1,0 +1,40 @@
+# ac-states.log —— 逐条验收状态（机器可读）
+# 生成时间：2026-12-01T10:19:40+08:00
+# 生成命令：python scripts/verify_all.py
+# 字段：AC编号 | 状态项 | 期望值 | 实测值 | 证据文件
+# 实测值全部取自本次运行的返回值，未手写。
+
+AC1 | cases.jsonl 条数 | 30 | 30 | logs/01-build-cases.log
+AC1 | cases.jsonl 非空行数（可解析） | 30 | 30 | datasets/doc_auto/clause_summary/cases.jsonl
+AC1 | 分布 renewal | 12 | 12 | docs/tables/distribution.md
+AC1 | 分布 breach | 12 | 12 | docs/tables/distribution.md
+AC1 | 分布 missing | 6 | 6 | docs/tables/distribution.md
+AC1 | 2-3 条组合用例数 | >=6 | 9 | docs/tables/distribution.md
+AC1 | eval-lint 退出码 | 0 | 0 | logs/02-eval-lint.log
+AC1 | eval-lint 结果行 | RESULT=PASS | eval-lint: RESULT=PASS | logs/02-eval-lint.log
+AC1 | eval-pii-scan 退出码 | 0 | 0 | logs/03-eval-pii-scan.log
+AC1 | eval-pii-scan 命中数 | 0 | 0 | logs/03-eval-pii-scan.log
+AC1 | eval-pii-scan 扫描文件数 | >=30 | 35 | logs/03-eval-pii-scan.log
+AC1 | 脱敏规则条数（反向用例证明确实会抓） | =5 | 5 | tests/test_pii_scan.py
+AC2 | 单元测试退出码 | 0 | 0 | logs/05-unit-tests.log
+AC2 | 单元测试用例数 | >=18 | 23 | logs/05-unit-tests.log
+AC2 | 注入多 1 个数字后是否被抓 | True | True | logs/10-demo-reverse.log
+AC2 | 被抓到的数字 | 8888 | 8888 | logs/10-demo-reverse.log
+AC2 | 反向对照演示退出码 | 0 | 0 | logs/10-demo-reverse.log
+AC2 | 反向对照演示结果行 | RESULT=PASS | 演示结论：3 个场景命中 3 个，RESULT=PASS | logs/10-demo-reverse.log
+AC2 | 30 条参考摘要数字越界数 | 0 | 0 | logs/02-eval-lint.log
+AC3 | 缺失条款用例数 | 6 | 6 | datasets/doc_auto/clause_summary/cases.jsonl
+AC3 | 参考输出为「未识别到相关条款」的用例数 | 6 | 6 | logs/09-missing-cases.log
+AC3 | 缺失用例程序检查不通过数 | 0 | 0 | logs/02-eval-lint.log
+AC4 | eval-run(reference) 退出码 | 0 | 0 | logs/06-eval-run-reference.log
+AC4 | eval-run(reference) 通过用例数 | 30 | 30 | report/report-reference.md
+AC4 | eval-run(reference) 未通过用例数 | 0 | 0 | report/report-reference.md
+AC4 | eval-run(mutant) 退出码 | 0 | 0 | logs/07-eval-run-mutant.log
+AC4 | eval-run(mutant) 未通过用例数 | 7 | 7 | report/report-mutant.md
+AC4 | 反向用例覆盖的检查项数 | >=5 | 7 | report/report-mutant.md
+AC4 | 反向用例覆盖的检查项 | 含 7 项 | CITATION_NOT_FOUND、FALSE_MISSING、MISSING_TEXT_ABSENT、MODALITY_STRENGTHENED、NUMBER_NOT_IN_SOURCE、PERCENT_TO_AMOUNT、SUMMARY_TOO_LONG | report/report-mutant.md
+AC4 | 反向用例期望命中率 | 8/8 | 8/8 | report/report-mutant.md
+AC4 | suite.yaml 可解析 | exit=0 | exit=0 | logs/08-suite-parse.log
+AC4 | 参考摘要最长正文字数 | <=120 | 70 | logs/06-eval-run-reference.log
+AC4 | 参考摘要超 120 字条数 | 0 | 0 | logs/02-eval-lint.log
+AC4 | 被测输出是否对外发送 | 否 | 否（仅写 report/ 并进入人工核对队列） | report/report-reference.md

@@ -1,0 +1,2 @@
+eval-run profile=reference 用例=30 通过=30 未通过=0 耗时=0.010s
+报告：E:/AI接单/Clawhunt-3/delivery/work/2027/repo/report/report-reference.md

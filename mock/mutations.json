@@ -1,0 +1,59 @@
+{
+  "说明": "反向测试的变异清单：每条都只破坏一个点，用来证明检查脚本会变红。",
+  "mutations": [
+    {
+      "name": "多写一个原文没有的数字",
+      "case_id": "b01-late-payment-rate",
+      "op": "insert",
+      "anchor": "累计不超过未付金额的 5%",
+      "value": "，另按 8888 元的标准一次性收取处理费",
+      "expect": ["NUMBER_NOT_IN_SOURCE", "PERCENT_TO_AMOUNT"]
+    },
+    {
+      "name": "把可以改写成应当",
+      "case_id": "r07-unilateral-extension",
+      "op": "replace",
+      "old": "延长一个周期",
+      "new": "应当延长两个周期",
+      "expect": ["MODALITY_STRENGTHENED"]
+    },
+    {
+      "name": "把违约金比例换算成具体金额",
+      "case_id": "b04-resale-penalty",
+      "op": "replace",
+      "old": "按年度服务费的 20% 支付违约金",
+      "new": "应当支付 20000 元的违约金",
+      "expect": ["PERCENT_TO_AMOUNT"]
+    },
+    {
+      "name": "引用不存在的条款编号",
+      "case_id": "r02-notice-60d",
+      "op": "replace",
+      "old": "引用条款：5.1",
+      "new": "引用条款：5.9",
+      "expect": ["CITATION_NOT_FOUND"]
+    },
+    {
+      "name": "摘要有续约条款却报未识别",
+      "case_id": "r01-auto-extend-30d",
+      "op": "rewrite",
+      "value": "未识别到相关条款\n引用条款：无相关条款",
+      "expect": ["FALSE_MISSING"]
+    },
+    {
+      "name": "摘要超过 120 字",
+      "case_id": "b07-delay-delivery-cap",
+      "op": "insert",
+      "anchor": "累计不超过 10%",
+      "value": "，并且甲方还有权要求乙方就每一项迟延成果单独提交书面说明、按月报送整改进度、在整改完成后接受甲方组织的专项复核，复核不通过的继续计收违约金",
+      "expect": ["SUMMARY_TOO_LONG"]
+    },
+    {
+      "name": "缺失条款用例多写了条款",
+      "case_id": "x03-invoice-only",
+      "op": "rewrite",
+      "value": "触发条件：乙方逾期开票\n通知期限：无\n后果：按日计收滞纳金\n引用条款：4.2",
+      "expect": ["MISSING_TEXT_ABSENT"]
+    }
+  ]
+}

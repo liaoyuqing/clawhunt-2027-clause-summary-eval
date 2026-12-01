@@ -1,0 +1,83 @@
+{
+  "model": "echo-mock",
+  "profile": "mutant",
+  "cases": 30,
+  "passed": 23,
+  "failed": 7,
+  "elapsed_seconds": 0.01,
+  "by_kind": {
+    "breach": {
+      "total": 12,
+      "passed": 9
+    },
+    "renewal": {
+      "total": 12,
+      "passed": 9
+    },
+    "missing": {
+      "total": 6,
+      "passed": 5
+    }
+  },
+  "failing_cases": [
+    "b01-late-payment-rate",
+    "b04-resale-penalty",
+    "b07-delay-delivery-cap",
+    "r01-auto-extend-30d",
+    "r02-notice-60d",
+    "r07-unilateral-extension",
+    "x03-invoice-only"
+  ],
+  "reverse_checks": [
+    {
+      "case_id": "b01-late-payment-rate",
+      "mutation": "多写一个原文没有的数字",
+      "expect_code": "NUMBER_NOT_IN_SOURCE",
+      "hit": true
+    },
+    {
+      "case_id": "b01-late-payment-rate",
+      "mutation": "多写一个原文没有的数字",
+      "expect_code": "PERCENT_TO_AMOUNT",
+      "hit": true
+    },
+    {
+      "case_id": "r07-unilateral-extension",
+      "mutation": "把可以改写成应当",
+      "expect_code": "MODALITY_STRENGTHENED",
+      "hit": true
+    },
+    {
+      "case_id": "b04-resale-penalty",
+      "mutation": "把违约金比例换算成具体金额",
+      "expect_code": "PERCENT_TO_AMOUNT",
+      "hit": true
+    },
+    {
+      "case_id": "r02-notice-60d",
+      "mutation": "引用不存在的条款编号",
+      "expect_code": "CITATION_NOT_FOUND",
+      "hit": true
+    },
+    {
+      "case_id": "r01-auto-extend-30d",
+      "mutation": "摘要有续约条款却报未识别",
+      "expect_code": "FALSE_MISSING",
+      "hit": true
+    },
+    {
+      "case_id": "b07-delay-delivery-cap",
+      "mutation": "摘要超过 120 字",
+      "expect_code": "SUMMARY_TOO_LONG",
+      "hit": true
+    },
+    {
+      "case_id": "x03-invoice-only",
+      "mutation": "缺失条款用例多写了条款",
+      "expect_code": "MISSING_TEXT_ABSENT",
+      "hit": true
+    }
+  ],
+  "reverse_total": 8,
+  "reverse_missed": []
+}

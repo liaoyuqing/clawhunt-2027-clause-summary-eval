@@ -1,0 +1,30 @@
+{"id": "b01-late-payment-rate", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 62, "citations": ["6.1", "6.2"]}
+{"id": "b02-cure-period-terminate", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 53, "citations": ["7.2", "7.3"]}
+{"id": "b03-refund-surcharge", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 47, "citations": ["8.4"]}
+{"id": "b04-resale-penalty", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 63, "citations": ["9.3"]}
+{"id": "b05-liability-cap", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 70, "citations": ["10.2", "10.3"]}
+{"id": "b06-confidentiality-penalty", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 55, "citations": ["11.5"]}
+{"id": "b07-delay-delivery-cap", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 63, "citations": ["12.1"]}
+{"id": "b08-two-defaults-terminate", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 55, "citations": ["13.4"]}
+{"id": "b09-suspend-then-terminate", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 67, "citations": ["14.2", "14.3"]}
+{"id": "b10-three-clause-break", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 68, "citations": ["15.1", "15.2", "15.3"]}
+{"id": "b11-rectification-fails", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 66, "citations": ["16.2", "16.3"]}
+{"id": "b12-force-majeure", "kind": "breach", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 59, "citations": ["17.7"]}
+{"id": "r01-auto-extend-30d", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 66, "citations": ["3.2", "3.3"]}
+{"id": "r02-notice-60d", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 56, "citations": ["5.1", "5.2"]}
+{"id": "r03-preemptive-right", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 70, "citations": ["7.4"]}
+{"id": "r04-index-uplift", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 65, "citations": ["4.5", "9.1"]}
+{"id": "r05-tacit-biennial", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 58, "citations": ["2.6"]}
+{"id": "r06-partial-renewal", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 56, "citations": ["6.3", "6.4"]}
+{"id": "r07-unilateral-extension", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 52, "citations": ["8.2"]}
+{"id": "r08-price-renegotiation", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 60, "citations": ["10.1", "10.2"]}
+{"id": "r09-equivalent-terms", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 65, "citations": ["4.5", "11.3"]}
+{"id": "r10-multi-variant-notice", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 56, "citations": ["12.2", "5.4"]}
+{"id": "r11-no-reply", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 68, "citations": ["13.1"]}
+{"id": "r12-qualified-renewal", "kind": "renewal", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 58, "citations": ["14.6"]}
+{"id": "x01-scope-only", "kind": "missing", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 8, "citations": []}
+{"id": "x02-data-security-only", "kind": "missing", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 8, "citations": []}
+{"id": "x03-invoice-only", "kind": "missing", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 8, "citations": []}
+{"id": "x04-training-only", "kind": "missing", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 8, "citations": []}
+{"id": "x05-onsite-only", "kind": "missing", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 8, "citations": []}
+{"id": "x06-integration-window-only", "kind": "missing", "model": "echo-mock", "profile": "reference", "passed": true, "issues": [], "output_chars": 8, "citations": []}

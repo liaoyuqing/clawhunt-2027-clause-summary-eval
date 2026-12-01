@@ -1,0 +1,26 @@
+{
+  "model": "echo-mock",
+  "profile": "reference",
+  "cases": 30,
+  "passed": 30,
+  "failed": 0,
+  "elapsed_seconds": 0.01,
+  "by_kind": {
+    "breach": {
+      "total": 12,
+      "passed": 12
+    },
+    "renewal": {
+      "total": 12,
+      "passed": 12
+    },
+    "missing": {
+      "total": 6,
+      "passed": 6
+    }
+  },
+  "failing_cases": [],
+  "reverse_checks": [],
+  "reverse_total": 0,
+  "reverse_missed": []
+}
